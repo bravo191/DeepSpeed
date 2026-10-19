@@ -215,6 +215,10 @@ class DeepSpeedAccelerator(ABC):
     def prefer_triton_grouped_mm(self):
         return False
 
+    def get_grouped_mm(self):
+        """Return a native differentiable grouped GEMM override, if available."""
+        return None
+
     # Graph operations
     # Whether HybridEngine's graph-captured generation paths are supported.
     # Backends opt in explicitly, and only after implementing
